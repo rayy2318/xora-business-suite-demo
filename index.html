@@ -4,6 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Xora Business Suite — Demo V1 | Xora Lab</title>
+    <meta
+      name="description"
+      content="Xora Business Suite Demo V1 oleh Xora Lab: simulasi sistem manajemen operasional bisnis berbasis AI (Dashboard, Pesanan, Pelanggan, Produk & Inventori, Keuangan, Laporan, Integrasi, dan Xora AI Center dengan Human-in-the-Loop Approval)."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Xora Business Suite — Demo V1 | Xora Lab" />
+    <meta
+      property="og:description"
+      content="Aplikasi simulasi sistem manajemen operasional bisnis berbasis AI untuk Nusa Mart Demo dengan 10 modul terpadu dan Action Approval Center."
+    />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Xora Business Suite LLM Summary" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -12,7 +24,55 @@
     />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <header>
+        <h1>Xora Business Suite — Demo V1 | Xora Lab</h1>
+        <p>
+          Aplikasi simulasi sistem manajemen operasional bisnis berbasis AI (<em>AI-Powered Business Management System</em>)
+          untuk bisnis contoh <strong>Nusa Mart Demo</strong>. Berjalan 100% di browser menggunakan <code>localStorage</code>.
+        </p>
+        <nav aria-label="Modul Aplikasi">
+          <ul>
+            <li><a href="/">Dashboard Ringkasan</a></li>
+            <li><a href="/orders">Manajemen Pesanan</a></li>
+            <li><a href="/order">Formulir Pemesanan Pelanggan (/order)</a></li>
+            <li><a href="/customers">Manajemen Pelanggan</a></li>
+            <li><a href="/products">Produk &amp; Inventori</a></li>
+            <li><a href="/finance">Keuangan &amp; Pembayaran</a></li>
+            <li><a href="/reports">Laporan &amp; Ekspor CSV</a></li>
+            <li><a href="/integrations">Integrasi Kanal</a></li>
+            <li><a href="/ai-center">Xora AI Center</a></li>
+            <li><a href="/settings">Pengaturan, Role Demo &amp; Audit Log</a></li>
+          </ul>
+        </nav>
+      </header>
+      <main>
+        <section>
+          <h2>Daftar Fitur Utama (Demo V1)</h2>
+          <ol>
+            <li><strong>Ringkasan (Dashboard):</strong> Filter periode, KPI dinamis (Total Penjualan, Jumlah Pesanan, Pesanan Belum Selesai, Pembayaran Belum Lunas, Pengeluaran, Estimasi Laba, Stok Menipis/Habis), grafik SVG penjualan &amp; pengeluaran, pesanan terbaru, dan Audit Log.</li>
+            <li><strong>Manajemen Pesanan (/orders):</strong> Filter status (draft hingga completed/cancelled), filter kanal, buat pesanan manual dengan kalkulasi harga otomatis, drawer detail, catatan pembayaran, dan riwayat status.</li>
+            <li><strong>Formulir Pemesanan Pelanggan (/order):</strong> Pelanggan memilih produk dengan stok real-time dan mengirim pesanan yang langsung masuk ke modul Pesanan dengan kanal Website.</li>
+            <li><strong>Manajemen Pelanggan (/customers):</strong> Daftar pelanggan, segmen, total transaksi, sisa piutang, dan riwayat pesanan.</li>
+            <li><strong>Produk &amp; Inventori (/products):</strong> Katalog produk, status stok, dan Stock Movement Ledger permanen (reservasi otomatis, pengeluaran stok, pelepasan reservasi, pencegahan stok negatif).</li>
+            <li><strong>Keuangan (/finance):</strong> Pencatatan pembayaran parsial/DP hingga lunas tanpa menghapus riwayat, pengeluaran per kategori, arus kas bersih, dan piutang.</li>
+            <li><strong>Laporan (/reports):</strong> Laporan penjualan, produk terlaris, stok menipis, laba sederhana, serta Ekspor CSV.</li>
+            <li><strong>Integrasi (/integrations):</strong> Kanal aktif (Input Manual &amp; Website Order Form) serta status transparan simulasi untuk WhatsApp &amp; Marketplace.</li>
+            <li><strong>Xora AI Center (/ai-center):</strong> Chat Assistant lokal berbasis aturan, Ringkasan Bisnis &amp; Rekomendasi, serta <strong>Action Approval Center</strong> (Human-in-the-Loop: AI hanya membuat proposal dengan diff Sebelum/Sesudah yang wajib disetujui manusia sebelum dieksekusi).</li>
+            <li><strong>Role Demo &amp; Audit Log (/settings):</strong> Switch 4 role demo (Owner/Admin, Operator, Finance, Inventory) dengan validasi izin di UI &amp; service, Audit Log, dan Reset Data Demo.</li>
+          </ol>
+        </section>
+        <section>
+          <h2>Batasan Simulasi V1</h2>
+          <ul>
+            <li>Data tersimpan lokal di <code>localStorage</code> browser (bukan database server).</li>
+            <li>Role Switch adalah simulasi UI untuk pengujian izin, bukan autentikasi produksi.</li>
+            <li>Xora AI Center menggunakan logika aturan lokal tanpa API LLM berbayar.</li>
+          </ul>
+          <p>Ringkasan lengkap untuk AI/LLM tersedia di <a href="/llms.txt">/llms.txt</a>.</p>
+        </section>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

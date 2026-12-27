@@ -1,0 +1,27 @@
+# Xora Business Suite — Demo V1 (by Xora Lab)
+
+> URL: https://xora-business-suite-demo.mywbst.workers.dev/
+> Aplikasi simulasi sistem manajemen operasional bisnis berbasis AI (AI-Powered Business Management System) untuk bisnis contoh Nusa Mart Demo.
+
+## Status Demo
+Berjalan 100% di sisi klien menggunakan `localStorage` melalui repository abstraction (`src/repositories/storageAdapter.ts`). Tidak ada API AI berbayar, payment gateway sungguhan, atau WhatsApp/Marketplace API yang terhubung.
+
+## Daftar Halaman & Modul (10 Modul)
+1. **Dashboard (`/`)**: Filter periode (7 Hari, 30 Hari, Bulan Ini, Semua), KPI dinamis (Total Penjualan, Jumlah Pesanan, Pesanan Belum Selesai, Pembayaran Belum Lunas, Pengeluaran, Estimasi Laba, Stok Menipis/Habis), grafik SVG penjualan & pengeluaran, pesanan terbaru, dan audit log terbaru.
+2. **Manajemen Pesanan (`/orders`)**: Pencarian, filter status (`draft`, `pending`, `confirmed`, `processing`, `ready`, `completed`, `cancelled`, `on_hold`), filter kanal, pembuatan pesanan manual dengan kalkulasi harga otomatis dari katalog, drawer detail pesanan, pencatatan pembayaran, dan riwayat status.
+3. **Formulir Pemesanan Pelanggan (`/order`)**: Halaman publik simulasi bagi pelanggan memilih produk dengan stok real-time, mengisi kontak & alamat, dan mengirim pesanan yang langsung masuk ke modul Pesanan dengan kanal Website.
+4. **Manajemen Pelanggan (`/customers`)**: Daftar pelanggan, filter segmen, tambah/edit pelanggan, drawer detail dengan total transaksi, sisa piutang, dan riwayat pesanan.
+5. **Produk & Inventori (`/products`)**: Katalog produk, status stok (`Stok Aman`, `Stok Menipis`, `Stok Habis`), dan **Stock Movement Ledger** permanen (reservasi stok otomatis, pengeluaran stok, pelepasan reservasi, pencegahan stok negatif).
+6. **Keuangan (`/finance`)**: Pencatatan pembayaran terhubung ke pesanan (mendukung DP/sebagian hingga lunas) tanpa menghapus riwayat, pencatatan pengeluaran per kategori, ringkasan pemasukan, arus kas bersih, dan piutang.
+7. **Laporan (`/reports`)**: Laporan penjualan, produk terlaris, stok menipis, pembayaran, pengeluaran, ringkasan laba, serta tombol **Ekspor CSV**.
+8. **Integrasi (`/integrations`)**: Status kanal aktif (`Input Manual`, `Website Order Form /order`) dan status simulasi transparan untuk WhatsApp & Marketplace.
+9. **Xora AI Center (`/ai-center`)**:
+   - Chat Assistant lokal berbasis aturan yang menghitung data bisnis secara akurat.
+   - Ringkasan Bisnis & Rekomendasi (stok habis/menipis, pesanan pending, piutang terbesar).
+   - **Action Approval Center (Human-in-the-Loop)**: AI tidak pernah mengubah data secara langsung. Semua usulan dibuat sebagai proposal dengan diff Sebelum/Sesudah, batas kedaluwarsa, validasi ulang data & role, tombol Setujui & Eksekusi atau Tolak, dan tercatat di Audit Log.
+10. **Pengaturan, Role Demo & Audit Log (`/settings`)**: Switch 4 role demo (`Owner / Admin`, `Operator`, `Finance`, `Inventory`) dengan validasi izin di UI & service, Audit Log berfilter, dan tombol Reset Data Demo.
+
+## Arsitektur & Tech Stack
+- React 19, TypeScript, Vite, React Router DOM v7, Lucide Icons, Vitest unit tests.
+- Multi-tenant ready (`tenant_id` di setiap entitas bisnis).
+- Dikembangkan oleh **Xora Lab** (https://xora-lab.mywbst.workers.dev/).
